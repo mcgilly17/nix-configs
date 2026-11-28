@@ -6,7 +6,6 @@ _: {
       "crystalfetch" # ISO fetch for windows and UTM
       "steam"
       "focusrite-control-2" # controller for scarlett 18i8
-      "logitech-options"
     ];
   };
 }
