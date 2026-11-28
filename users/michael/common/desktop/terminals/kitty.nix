@@ -2,6 +2,9 @@
 {
   programs.kitty = {
     enable = true;
+    # macOS: app comes from the homebrew cask; nixpkgs builds are ad-hoc signed
+    # and lose TCC grants on every rebuild.
+    package = if pkgs.stdenv.isDarwin then null else pkgs.kitty;
     font = {
       name = "MesloLGS Nerd Font Mono"; # Should try "JetBrainsMono Nerd Font"
       # use different font size on macOS

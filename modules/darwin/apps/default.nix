@@ -85,6 +85,7 @@
       "claude" # Claude desktop app
       "chatgpt" # ChatGPT desktop app - hosts voice mode for codex
       "raycast" # Better Spotlight
+      "kitty" # Developer-ID signed, so TCC grants (Full Disk Access) survive updates
       "karabiner-elements" # keyboard management
       "superhuman" # email client
       "appcleaner" # app remover
