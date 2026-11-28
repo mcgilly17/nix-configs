@@ -73,7 +73,7 @@
     "catppuccin": {
       "inputs": {
         "nixpkgs": [
-          "nixpkgs-x86-darwin"
+          "nixpkgs"
         ]
       },
       "locked": {
@@ -87,6 +87,27 @@
       "original": {
         "owner": "catppuccin",
         "repo": "nix",
+        "type": "github"
+      }
+    },
+    "catppuccin-x86": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs-x86-darwin"
+        ]
+      },
+      "locked": {
+        "lastModified": 1793368344,
+        "narHash": "sha256-ojN7KpXLYv6NgJ2OMn7cPioc46g7UB1pd4tBf//3S1U=",
+        "owner": "catppuccin",
+        "repo": "nix",
+        "rev": "feac189528d08ca7c46bf1605d84b78ea5fe8263",
+        "type": "github"
+      },
+      "original": {
+        "owner": "catppuccin",
+        "repo": "nix",
+        "rev": "feac189528d08ca7c46bf1605d84b78ea5fe8263",
         "type": "github"
       }
     },
@@ -932,6 +953,7 @@
         "_1password-shell-plugins": "_1password-shell-plugins",
         "brew-src": "brew-src",
         "catppuccin": "catppuccin",
+        "catppuccin-x86": "catppuccin-x86",
         "darwin": "darwin",
         "darwin-x86": "darwin-x86",
         "deploy-rs": "deploy-rs",

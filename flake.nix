@@ -55,11 +55,15 @@
 
     catppuccin = {
       url = "github:catppuccin/nix";
-      # Follows the 26.05 branch (not unstable): unstable's
-      # lib.systems.flakeExposed dropped x86_64-darwin, which breaks
-      # catppuccin's packages eval for glados. 26.05 exposes all systems,
-      # and this input only affects how catppuccin's own theme packages
-      # are built - host packages are untouched.
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    # glados swaps this in for `catppuccin` (see its specialArgs). Pinned:
+    # later main needs a newer rustc than 26.05 ships (whiskers 2.10.0),
+    # and release-26.05 lacks catppuccin.autoEnable. Follows 26.05 because
+    # unstable's lib.systems.flakeExposed dropped x86_64-darwin. Delete
+    # with glados.
+    catppuccin-x86 = {
+      url = "github:catppuccin/nix/feac189528d08ca7c46bf1605d84b78ea5fe8263";
       inputs.nixpkgs.follows = "nixpkgs-x86-darwin";
     };
 
@@ -196,6 +200,9 @@
           system = "x86_64-darwin";
           specialArgs = specialArgs // {
             nixpkgs = inputs.nixpkgs-x86-darwin;
+            inputs = inputs // {
+              catppuccin = inputs.catppuccin-x86;
+            };
           };
           modules = [
             ./hosts/glados
