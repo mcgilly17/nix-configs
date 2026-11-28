@@ -124,4 +124,10 @@ in
 
     mutableTaps = false;
   };
+
+  # Raycast's current releases are Apple Silicon only, so `brew bundle` fails
+  # upgrading it and aborts the rest of activation (home-manager included).
+  # Skipping it keeps the installed Intel build: the skip only stops installs
+  # and upgrades, and the cask stays in the Brewfile, so cleanup leaves it be.
+  homebrew.onActivation.extraEnv.HOMEBREW_BUNDLE_CASK_SKIP = "raycast";
 }
