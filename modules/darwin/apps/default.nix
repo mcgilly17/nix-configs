@@ -72,6 +72,10 @@
         name = "max-sixty/worktrunk";
         trusted = true; # Homebrew 6+ refuses non-official taps otherwise
       }
+      {
+        name = "nozomiishii/tap";
+        trusted = true;
+      }
     ];
 
     # `brew install`
@@ -106,7 +110,6 @@
 
       ## Utilities
       "betterzip" # BetterZip: the most advanced zip and rar archiver for file compression, encryption. BetterZip makes it easy to work with zip, rar, 7-zip, tar, and xz https://macitbetter.com/"
-      # "brooklyn" #Lovelyscreensaver"
       "notion" # Organise life"
       "todoist-app" # Task management
       "fantastical" # the worlds best calendar"
@@ -158,6 +161,11 @@
       # "quicklook-json" #Preview JSON files http://www.sagtau.com/quicklookjson.html"
       # "quicklook-csv" #A QuickLook plugin for CSV files https://github.com/p2/quicklook-csv"
       # "qlmobi" #Quick Look plugin for Kindle ebook formats https://github.com/bfabiszewski/QLMobi"
+    ]
+    # Brooklyn screensaver, maintained fork: arm64 + macOS 26 only, so not glados.
+    # Launch Brooklyn.app once after install to register the extension.
+    ++ lib.optionals pkgs.stdenv.hostPlatform.isAarch64 [
+      "nozomiishii/tap/brooklyn"
     ];
   };
 }

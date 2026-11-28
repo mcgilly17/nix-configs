@@ -490,6 +490,22 @@
         "type": "github"
       }
     },
+    "homebrew-nozomiishii": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1795890193,
+        "narHash": "sha256-wFa7N3+0BZoy6lDZoRVFlPFCKupFk8wQekioYkMssE4=",
+        "owner": "nozomiishii",
+        "repo": "homebrew-tap",
+        "rev": "fc4e88d2d953333e977d49a21af9abbf38f45ae8",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nozomiishii",
+        "repo": "homebrew-tap",
+        "type": "github"
+      }
+    },
     "homebrew-worktrunk": {
       "flake": false,
       "locked": {
@@ -925,6 +941,7 @@
         "home-manager-x86": "home-manager-x86",
         "homebrew-cask": "homebrew-cask",
         "homebrew-core": "homebrew-core",
+        "homebrew-nozomiishii": "homebrew-nozomiishii",
         "homebrew-worktrunk": "homebrew-worktrunk",
         "mosaic": "mosaic",
         "nix-hardware": "nix-hardware",

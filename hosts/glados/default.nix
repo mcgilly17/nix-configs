@@ -116,6 +116,7 @@ in
       "homebrew/homebrew-core" = inputs.homebrew-core;
       "homebrew/homebrew-cask" = inputs.homebrew-cask;
       "max-sixty/homebrew-worktrunk" = inputs.homebrew-worktrunk;
+      "nozomiishii/homebrew-tap" = inputs.homebrew-nozomiishii;
     };
 
     # Optional: Enable fully-declarative tap management

@@ -114,6 +114,11 @@
       url = "github:max-sixty/homebrew-worktrunk";
       flake = false;
     };
+    # Maintained Brooklyn screensaver fork (the original is abandoned).
+    homebrew-nozomiishii = {
+      url = "github:nozomiishii/homebrew-tap";
+      flake = false;
+    };
 
     # Devenv - pinned to fix "Exclusion ranges overlap" bug in 2.0.1
     devenv.url = "github:cachix/devenv/latest";
