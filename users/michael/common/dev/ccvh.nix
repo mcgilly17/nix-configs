@@ -1,4 +1,4 @@
-# CC+VH workbook app (~/Projects/ccvh), kept running as a launchd user agent
+# CC+VH workbook app (~/Projects/ccvh/app), kept running as a launchd user agent
 # like muse-tools: it needs the desktop session, and its Postgres is a user
 # agent too (hosts/glados/ccvh.nix). Opt-in per host, so not in ./default.nix;
 # import it from the host file.
@@ -16,7 +16,7 @@ let
   home = config.home.homeDirectory;
   log = "${home}/Library/Logs/ccvh.log";
   postgresql = osConfig.services.postgresql.package;
-  checkout = "${home}/Projects/ccvh";
+  checkout = "${home}/Projects/ccvh/app";
   # The Homebrew Tailscale app's CLI (modules/darwin/tailscale.nix).
   tailscale = "/Applications/Tailscale.app/Contents/MacOS/Tailscale";
 in
