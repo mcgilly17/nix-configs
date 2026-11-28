@@ -203,6 +203,19 @@ plugins {
 //
 on_force_close "quit"
 
+// zellij 0.46+ desktop app: no tray icon, no desktop notifications, no
+// "what's new" / tips popups nudging toward it.
+show_release_notes false
+show_startup_tips false
+attention {
+    tray_icon false
+    desktop_notifications {
+        needs_you false
+        failed false
+        done false
+    }
+}
+
 //  Send a request for a simplified ui (without arrow fonts) to plugins
 //  Options:
 //    - true
