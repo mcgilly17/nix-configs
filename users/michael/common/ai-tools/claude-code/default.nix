@@ -171,6 +171,17 @@ in
         type = "http";
         url = "http://127.0.0.1:3845/mcp";
       };
+      # mcp-remote does the OAuth in a browser itself, so sign-in works from
+      # sessions that can't run /mcp (T3, headless).
+      granola = {
+        command = "npx";
+        args = [
+          "-y"
+          "mcp-remote"
+          "https://mcp.granola.ai/mcp"
+        ];
+        env.MCP_REMOTE_CONFIG_DIR = "${config.home.homeDirectory}/.mcp-auth/granola";
+      };
       playwright = {
         command = "npx";
         args = [ "@playwright/mcp@latest" ];
