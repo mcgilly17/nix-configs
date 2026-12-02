@@ -1,4 +1,6 @@
 _: {
+  imports = [ ./freecad.nix ];
+
   ### Creative applications
   homebrew = {
     casks = [
