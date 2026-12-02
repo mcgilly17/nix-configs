@@ -23,6 +23,9 @@ in
     # Postgres + nightly backup for the CC+VH workbook app
     # (the app itself: users/michael/common/dev/ccvh.nix)
     ./ccvh.nix
+
+    # Rebuilds the hosted Ullr admin when its checkout's main moves
+    ./ullr-admin.nix
   ]
   ++ (map myLibs.relativeToRoot [
     #Common Darwin Modules
