@@ -292,10 +292,9 @@ in
           "Bash(git pull:*)"
           "Bash(git stash:*)"
 
-          # File deletion and modification
+          # File deletion. cp and mv stay off this list: an ask rule
+          # prompts even in bypass mode, which stalls unattended runs.
           "Bash(rm:*)"
-          "Bash(mv:*)"
-          "Bash(cp:*)"
 
           # System control operations
           "Bash(systemctl start:*)"
