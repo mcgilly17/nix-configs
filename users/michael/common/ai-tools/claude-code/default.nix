@@ -6,7 +6,8 @@
 }:
 let
   # One MCP server per account of an OAuth service, named <service>-<account> -
-  # add a name to an accounts list to add an account. Claude Code silently drops
+  # add a name to an accounts list to add an account (work accounts are single
+  # letters so this public repo doesn't name them). Claude Code silently drops
   # plugin MCP servers that share a URL, so plain http entries for one service
   # collapse into one. mcp-remote proxies over stdio instead, and its config dir
   # keeps each account's OAuth token apart.
@@ -14,13 +15,23 @@ let
     linear = {
       url = "https://mcp.linear.app/mcp";
       accounts = [
-        "muse"
-        "protobloc"
+        "m"
+        "p"
       ];
     };
     sentry = {
       url = "https://mcp.sentry.dev/mcp";
       accounts = [ "ullr" ];
+    };
+    superhuman = {
+      url = "https://mcp.mail.superhuman.com/mcp";
+      accounts = [
+        "personal"
+        "m"
+        "p"
+        "a"
+        "l"
+      ];
     };
   };
   accountServers = lib.concatMapAttrs (
@@ -35,6 +46,9 @@ let
             "-y"
             "mcp-remote"
             url
+            # Names the OAuth consent screen, so you can tell which account is asking.
+            "--static-oauth-client-metadata"
+            (builtins.toJSON { client_name = "Claude Code: ${service}-${account}"; })
           ];
           env.MCP_REMOTE_CONFIG_DIR = "${config.home.homeDirectory}/.mcp-auth/${service}-${account}";
         };
