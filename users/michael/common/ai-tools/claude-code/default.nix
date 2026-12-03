@@ -248,6 +248,9 @@ in
           "Bash(git show:*)"
           "Bash(git branch:*)"
           "Bash(git remote:*)"
+          # Unattended agent runs (the hourly bug agent) push their own
+          # branches; an ask rule would stall them even in bypass mode.
+          "Bash(git push:*)"
 
           # Safe Nix commands (mostly read-only)
           "Bash(nix:*)"
@@ -288,7 +291,6 @@ in
         ];
         ask = [
           # Potentially destructive git commands
-          "Bash(git push:*)"
           "Bash(git pull:*)"
           "Bash(git stash:*)"
 
