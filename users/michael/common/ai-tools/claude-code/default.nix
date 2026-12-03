@@ -5,28 +5,42 @@
   ...
 }:
 let
-  # One Linear MCP server per workspace - add a name here to add an account.
-  # Claude Code silently drops plugin MCP servers that share a URL, so plain
-  # http entries for mcp.linear.app collapse into one. mcp-remote proxies over
-  # stdio instead, and its config dir keeps each workspace's OAuth token apart.
-  linearWorkspaces = [
-    "muse"
-    "protobloc"
-  ];
-  linearServers = lib.listToAttrs (
-    map (workspace: {
-      name = "linear-${workspace}";
-      value = {
-        command = "npx";
-        args = [
-          "-y"
-          "mcp-remote"
-          "https://mcp.linear.app/mcp"
-        ];
-        env.MCP_REMOTE_CONFIG_DIR = "${config.home.homeDirectory}/.mcp-auth/linear-${workspace}";
-      };
-    }) linearWorkspaces
-  );
+  # One MCP server per account of an OAuth service, named <service>-<account> -
+  # add a name to an accounts list to add an account. Claude Code silently drops
+  # plugin MCP servers that share a URL, so plain http entries for one service
+  # collapse into one. mcp-remote proxies over stdio instead, and its config dir
+  # keeps each account's OAuth token apart.
+  oauthServices = {
+    linear = {
+      url = "https://mcp.linear.app/mcp";
+      accounts = [
+        "muse"
+        "protobloc"
+      ];
+    };
+    sentry = {
+      url = "https://mcp.sentry.dev/mcp";
+      accounts = [ "ullr" ];
+    };
+  };
+  accountServers = lib.concatMapAttrs (
+    service:
+    { url, accounts }:
+    lib.listToAttrs (
+      map (account: {
+        name = "${service}-${account}";
+        value = {
+          command = "npx";
+          args = [
+            "-y"
+            "mcp-remote"
+            url
+          ];
+          env.MCP_REMOTE_CONFIG_DIR = "${config.home.homeDirectory}/.mcp-auth/${service}-${account}";
+        };
+      }) accounts
+    )
+  ) oauthServices;
 
   # Auto-discover command files
   commandFiles = builtins.readDir ./commands;
@@ -166,7 +180,7 @@ in
     # hook plugins (see explanatory-output-style). Custom styles are still the
     # supported mechanism, and compose with those plugins.
     outputStyles.ste = ./output-styles/ste.md;
-    mcpServers = linearServers // {
+    mcpServers = accountServers // {
       figma-desktop = {
         type = "http";
         url = "http://127.0.0.1:3845/mcp";
