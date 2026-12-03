@@ -88,6 +88,7 @@
       # Utilities
       "claude" # Claude desktop app
       "chatgpt" # ChatGPT desktop app - hosts voice mode for codex
+      "grok-bot" # Grok Bot desktop app - voice front end that drives T3 threads
       "raycast" # Better Spotlight
       "kitty" # Developer-ID signed, so TCC grants (Full Disk Access) survive updates
       "karabiner-elements" # keyboard management
