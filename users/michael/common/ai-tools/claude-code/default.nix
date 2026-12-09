@@ -328,7 +328,15 @@ in
         deny = [
           # Sensitive files - secrets, credentials, keys
           "Read(**/secrets/*)"
-          "Read(**/*credential*)"
+          # Credential files by name only: a wider `*credential*` glob also hid source folders such as
+          # muse-platform's visitor-accounts/credentials/.
+          "Read(**/.aws/credentials)"
+          "Read(**/.git-credentials)"
+          "Read(**/credentials.json)"
+          "Read(**/credentials.toml)"
+          "Read(**/credentials.yml)"
+          "Read(**/credentials.yaml)"
+          "Read(**/*-credentials.json)"
           "Read(**/*.pem)"
           "Read(**/*.key)"
         ];
