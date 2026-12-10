@@ -336,7 +336,13 @@ in
         ];
         deny = [
           # Sensitive files - secrets, credentials, keys
-          "Read(**/secrets/*)"
+          # By type, not the whole folder: a `secrets/*` glob also hid a folder's README.
+          "Read(**/secrets/**/*.json)"
+          "Read(**/secrets/**/*.yaml)"
+          "Read(**/secrets/**/*.yml)"
+          "Read(**/secrets/**/*.toml)"
+          "Read(**/secrets/**/*.env)"
+          "Read(**/secrets/**/*.txt)"
           # Credential files by name only: a wider `*credential*` glob also hid source folders such as
           # muse-platform's visitor-accounts/credentials/.
           "Read(**/.aws/credentials)"
