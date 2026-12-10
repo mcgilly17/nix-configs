@@ -210,6 +210,15 @@ in
         ];
         env.MCP_REMOTE_CONFIG_DIR = "${config.home.homeDirectory}/.mcp-auth/granola";
       };
+      ramp = {
+        command = "npx";
+        args = [
+          "-y"
+          "mcp-remote"
+          "https://mcp.ramp.com/mcp"
+        ];
+        env.MCP_REMOTE_CONFIG_DIR = "${config.home.homeDirectory}/.mcp-auth/ramp";
+      };
       playwright = {
         command = "npx";
         args = [ "@playwright/mcp@latest" ];
