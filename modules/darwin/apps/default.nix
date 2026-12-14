@@ -165,7 +165,9 @@
     ]
     # Brooklyn screensaver, maintained fork: arm64 + macOS 26 only, so not glados.
     # Launch Brooklyn.app once after install to register the extension.
+    # Claude Duet: Apple silicon + macOS 26.5+ only, so not glados.
     ++ lib.optionals pkgs.stdenv.hostPlatform.isAarch64 [
+      "claude-duet"
       "nozomiishii/tap/brooklyn"
     ];
   };
