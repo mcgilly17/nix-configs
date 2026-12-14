@@ -21,9 +21,12 @@ let
 
   # Custom shell integration to handle multi-session SSH gracefully
   # Home-manager's default uses `zellij attach -c` which shows a picker
-  # when multiple sessions exist, causing SSH to exit prematurely
+  # when multiple sessions exist, causing SSH to exit prematurely.
+  # Only on a real TTY: tools like Claude Code and T3 spawn interactive
+  # zsh without one, and zellij 0.46+ answers that by opening its own
+  # desktop window (and leaving an orphaned server behind).
   zellijAutoStart = ''
-    if [[ -z "$ZELLIJ" ]]; then
+    if [[ -z "$ZELLIJ" && -t 0 && -t 1 ]]; then
       ${
         if isServer then
           ''
