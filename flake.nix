@@ -185,7 +185,7 @@
       formatter = forAllSystems (system: nixpkgs.legacyPackages.${system}.nixfmt-rfc-style);
 
       darwinConfigurations = {
-        # MacBook Pro 16" M1 Max
+        # Mac Studio M5 Ultra
         bowser = darwin.lib.darwinSystem {
           system = "aarch64-darwin";
           inherit specialArgs;

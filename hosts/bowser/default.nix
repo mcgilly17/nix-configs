@@ -1,7 +1,7 @@
 #############################################################
 #
-#  Bowser - MacBook Pro 16" M1 Max
-#  MacOS
+#  Bowser - Mac Studio M5 Ultra (256 GB, 2 TB, 10 GbE)
+#  MacOS - aarch64-darwin
 #
 ###############################################################
 {
@@ -37,6 +37,13 @@ in
     hostName = hostname;
     computerName = hostname;
   };
+
+  # Always-on and racked, reached over ssh: zellij detaches on a dropped
+  # connection instead of quitting (users/michael/common/tui/zellij/default.nix).
+  hostSpec.isServer = true;
+
+  # Never sleep the machine (the display may still)
+  power.sleep.computer = "never";
 
   system = {
     defaults.smb.NetBIOSName = hostname;
