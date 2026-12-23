@@ -20,7 +20,7 @@ _: {
       # "postman" #Postman helps you be more efficient while working with APIs. Using Postman, you can construct complex HTTP requests quickly, organize them in collections,etc. https://www.getpostman.com/"
       # "studio-3t" #Studio 3T, the most powerful MongoDB GUI and IDE available https://studio3t.com/"
       "conductor"
-      "t3-code" # T3 Code, open-source GUI for coding agents (ships an x64 DMG for glados)
+      "t3-code@nightly" # T3 Code nightly, open-source GUI for coding agents
       "orbstack"
       # "docker-compose" #Compose is a tool for defining and running multi-container Docker applications https://docs.docker.com/compose/"
       # "ngrok" #ngrok provides a real-time web UI where you can introspect all HTTP traffic running over your tunnels https://ngrok.com/"
