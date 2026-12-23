@@ -237,6 +237,9 @@ in
       # settings.json is a read-only store symlink, so `/output-style` cannot
       # persist a switch. Change this line and rebuild instead.
       outputStyle = "ste";
+      # Keep Plannotator's plan review but drop its Inbox: no plannotator_inbox
+      # tool and no "Inbox is on" reminder in every session.
+      env.PLANNOTATOR_INBOX_TOOL = "0";
       inherit hooks;
       permissions = {
         allow = [

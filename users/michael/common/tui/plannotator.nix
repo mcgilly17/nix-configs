@@ -77,9 +77,9 @@ let
   };
 
   # The Claude Code plugin from the same tag as the binary, so its hooks and the
-  # CLI never drift apart. It adds plan review, the plannotator_inbox tool and
-  # the reply wake, including in T3 Code's Claude threads. Loaded from the store
-  # because `claude plugin install` writes settings.json, which home-manager owns.
+  # CLI never drift apart. It adds plan review, including in T3 Code's Claude
+  # threads; its Inbox tool is off (PLANNOTATOR_INBOX_TOOL in
+  # ../ai-tools/claude-code). Loaded from the store because `claude plugin install` writes settings.json, which home-manager owns.
   plannotatorSrc = pkgs.fetchFromGitHub {
     owner = "backnotprop";
     repo = "plannotator";
