@@ -11,7 +11,6 @@ _: {
       "codex" # OpenAI Codex coding agent CLI (cask, not formula)
       "linear"
       "granola"
-      "nfov"
       "android-studio"
       "expo-orbit"
 

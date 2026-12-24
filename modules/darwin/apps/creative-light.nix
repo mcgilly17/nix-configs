@@ -9,7 +9,7 @@ in
   homebrew = {
     casks = [
       "adobe-creative-cloud" # For installing Lightroom
-      "affinity-photo"
+      "affinity" # Photo, Designer and Publisher in one app
       "figma"
       "solidcraft" # Parametric CAD with a built-in MCP server
     ];

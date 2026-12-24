@@ -5,8 +5,6 @@ _: {
   homebrew = {
     casks = [
       "autodesk-fusion" # Autodesk CAD Software
-      "affinity-designer"
-      "affinity-publisher"
     ];
   };
 }
