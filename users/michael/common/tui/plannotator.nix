@@ -95,5 +95,5 @@ in
     plannotator
   ];
 
-  programs.claude-code.plugins = [ "${plannotatorSrc}/apps/hook" ];
+  programs.claude-code.plugins.plannotator = "${plannotatorSrc}/apps/hook";
 }
