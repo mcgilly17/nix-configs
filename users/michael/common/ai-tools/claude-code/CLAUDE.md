@@ -19,8 +19,9 @@ tests → ALWAYS run formatters, linters, and tests before declaring done.
 ### GitHub Access
 
 - Public repos (read/research): WebFetch or WebSearch — no auth needed.
-- Private repos & write ops: `op plugin run -- gh <command>`
-  (e.g. `op plugin run -- gh pr create`).
+- Private repos & write ops: plain `gh <command>` (e.g. `gh pr create`).
+  Never run `gh` through 1Password. If it is not logged in, ask me to run
+  `gh auth login`.
 
 ## Code Organization
 

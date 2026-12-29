@@ -3624,7 +3624,7 @@ head -10 ~/.claude/commands/review.md
 
 After implementation, you should experience:
 
-1. ✅ **AI remembers conventions** - No repeating "use op plugin, check tsx"
+1. ✅ **AI remembers conventions** - No repeating "check tsx"
 2. ✅ **Auto-context loading** - Skills activate based on file/keyword
 3. ✅ **Consistent reviews** - Code reviews follow systematic framework
 4. ✅ **Faster debugging** - 5-phase methodology finds root causes

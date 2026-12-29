@@ -13,8 +13,8 @@
 
 **Git Hosting:**
 - GitHub - Primary git hosting and automation
-  - SDK: GitHub CLI (gh) with 1Password integration
-  - Auth: SSH key + 1Password shell plugin
+  - SDK: GitHub CLI (gh)
+  - Auth: SSH key for git, `gh auth login` for `gh`
   - Configuration: `users/michael/common/core/git/default.nix`
   - Git protocol: SSH (configured for all github.com access)
 
@@ -60,7 +60,6 @@
 - 1Password - Password manager and credential provider
   - Implementation: 1Password GUI (enabled on non-WSL NixOS systems)
   - Location: `modules/nixos/apps/desktop.nix`, `modules/nixos/common.nix`
-  - Integration: 1Password shell plugins for `op plugin run -- gh`
   - Policy: Requires Polkit authorization
 
 - Age encryption - Secrets encryption

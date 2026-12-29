@@ -514,7 +514,7 @@ users/michael/common/ai-tools/claude-code/
 
 ## Success Metrics
 
-1. **AI remembers conventions** - No need to re-explain "use op plugin, check tsx first"
+1. **AI remembers conventions** - No need to re-explain "check tsx first"
 2. **Automatic enforcement** - Skills auto-activate, provide right context
 3. **Consistent quality** - Code reviews catch issues before merge
 4. **Faster debugging** - Systematic process finds root causes
