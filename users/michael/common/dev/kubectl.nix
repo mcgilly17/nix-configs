@@ -32,7 +32,8 @@ in
 
     # Copy sops-decrypted configs to writable location (kubectx needs write access)
     activation.kubeconfig =
-      config.lib.dag.entryAfter [ (if pkgs.stdenv.isDarwin then "setupSecrets" else "sops-nix") ]
+      config.lib.dag.entryAfter
+        [ (if pkgs.stdenv.hostPlatform.isDarwin then "setupSecrets" else "sops-nix") ]
         ''
           mkdir -p "${kubeconfigDir}"
           for f in "${sopsKubeconfigDir}"/*.yaml; do

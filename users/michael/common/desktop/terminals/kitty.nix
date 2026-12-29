@@ -4,11 +4,11 @@
     enable = true;
     # macOS: app comes from the homebrew cask; nixpkgs builds are ad-hoc signed
     # and lose TCC grants on every rebuild.
-    package = if pkgs.stdenv.isDarwin then null else pkgs.kitty;
+    package = if pkgs.stdenv.hostPlatform.isDarwin then null else pkgs.kitty;
     font = {
       name = "MesloLGS Nerd Font Mono"; # Should try "JetBrainsMono Nerd Font"
       # use different font size on macOS
-      size = if pkgs.stdenv.isDarwin then 12 else 11;
+      size = if pkgs.stdenv.hostPlatform.isDarwin then 12 else 11;
     };
     settings = {
       background_opacity = "0.98";

@@ -7,7 +7,7 @@
 }:
 let
   inherit (specialArgs.myVars.users) michael;
-  inherit (pkgs.stdenv) isDarwin;
+  inherit (pkgs.stdenv.hostPlatform) isDarwin;
 in
 {
   # Define the user account for michael.

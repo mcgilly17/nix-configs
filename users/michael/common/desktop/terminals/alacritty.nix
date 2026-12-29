@@ -29,7 +29,7 @@
           family = "JetBrainsMono Nerd Font";
           style = "Italic";
         };
-        size = if pkgs.stdenv.isDarwin then 13.0 else 11.0;
+        size = if pkgs.stdenv.hostPlatform.isDarwin then 13.0 else 11.0;
       };
 
       scrolling = {

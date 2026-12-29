@@ -6,7 +6,7 @@
 # tap's prebuilt binary is the only current-and-not-compiled option there.
 { lib, pkgs, ... }:
 {
-  home.packages = lib.optionals pkgs.stdenv.isLinux [ pkgs.worktrunk ];
+  home.packages = lib.optionals pkgs.stdenv.hostPlatform.isLinux [ pkgs.worktrunk ];
 
   # Shell hook so `wt` can change the current directory. Equivalent to
   # `wt config shell install zsh`, which appends this same line to .zshrc.
