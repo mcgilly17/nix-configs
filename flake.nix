@@ -137,10 +137,14 @@
     };
     mosaic = {
       url = "github:mcgilly17/Mosaic";
-      # Same x86_64-darwin reasoning as catppuccin: Mosaic and nixvim
-      # build from nixpkgs unstable, which dropped Intel Macs. 26.05 is
-      # the current stable, so the editor stack builds from stable on
-      # all hosts.
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.nixvim.inputs.nixpkgs.follows = "nixpkgs";
+    };
+    # glados swaps this in for `mosaic` (see overlays/default.nix): nixpkgs
+    # unstable dropped x86_64-darwin, so its editor stack builds from 26.05.
+    # Delete with glados.
+    mosaic-x86 = {
+      url = "github:mcgilly17/Mosaic";
       inputs.nixpkgs.follows = "nixpkgs-x86-darwin";
       inputs.nixvim.inputs.nixpkgs.follows = "nixpkgs-x86-darwin";
     };

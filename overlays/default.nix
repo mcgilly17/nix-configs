@@ -7,7 +7,12 @@
   additions = final: _prev: {
     # Can't get the below to work...will just go with the package route
     # mosaic = inputs.mosaic.overlays.default;
-    mosaic = inputs.mosaic.packages.${final.stdenv.hostPlatform.system}.default;
+    mosaic =
+      let
+        inherit (final.stdenv.hostPlatform) system;
+        mosaicInput = if system == "x86_64-darwin" then inputs.mosaic-x86 else inputs.mosaic;
+      in
+      mosaicInput.packages.${system}.default;
 
   };
 

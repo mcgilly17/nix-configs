@@ -154,29 +154,24 @@ in
 
   programs.claude-code = {
     enable = true;
-    # nixpkgs claude-code is pinned to the 26.05-darwin branch, the last
-    # nixpkgs release carrying x86_64-darwin, so it sits on 2.1.223. The
-    # derivation just fetches a prebuilt binary from downloads.claude.ai and
-    # reads only version + per-platform checksum from this manifest, so
-    # vendoring a newer one tracks upstream on every host. Pinned to the
-    # `latest` channel, which runs ahead of `stable`.
+    # Apple Silicon and Linux take claude-code straight from nixpkgs unstable.
+    # glados builds from the 26.05-darwin branch (the last release carrying
+    # x86_64-darwin), whose claude-code lags far behind. That derivation just
+    # fetches a prebuilt binary from downloads.claude.ai and reads only
+    # version + per-platform checksum from its manifest, so glados gets a
+    # vendored manifest (26.05 fetches the raw binary, hence manifest.json).
     #
-    # Unstable's derivation fetches zstd-compressed binaries (manifest.zst.json)
-    # and unzstds them; 26.05's fetches the raw binary (manifest.json). Feed
-    # each the manifest its derivation expects, detected from its src URL.
-    #
-    # To bump:
+    # To bump glados:
     #   V=$(curl -s https://downloads.claude.ai/claude-code-releases/latest)
-    #   for m in manifest.json manifest.zst.json; do
-    #     curl -s "https://downloads.claude.ai/claude-code-releases/$V/$m" \
-    #       -o users/michael/common/ai-tools/claude-code/$m
-    #   done
+    #   curl -s "https://downloads.claude.ai/claude-code-releases/$V/manifest.json" \
+    #     -o users/michael/common/ai-tools/claude-code/manifest.json
     package =
-      (pkgs.claude-code.override {
-        manifest = lib.importJSON (
-          if lib.hasSuffix ".zst" pkgs.claude-code.src.url then ./manifest.zst.json else ./manifest.json
-        );
-      }).overrideAttrs
+      (
+        if pkgs.stdenv.hostPlatform.isx86_64 && pkgs.stdenv.hostPlatform.isDarwin then
+          pkgs.claude-code.override { manifest = lib.importJSON ./manifest.json; }
+        else
+          pkgs.claude-code
+      ).overrideAttrs
         (old: {
           # nixpkgs forces CLAUDE_CODE_CERT_STORE=system, but on Darwin Claude
           # misses Apple's built-in roots. The pinned Intel package also lacks
