@@ -12,6 +12,7 @@
     systemPackages = with pkgs; [
       gnugrep # replacee macos's grep
       gnutar # replacee macos's tar
+      kitty.terminfo # xterm-kitty for SSH sessions from kitty (the cask's copy is not on TERMINFO_DIRS)
 
       # macOS only apps
       # TODO: decide if these should be moved to /users/michael/darwin/default.nix
@@ -19,11 +20,6 @@
       vscode
       dockutil
     ];
-
-    variables = {
-      # Fix https://github.com/LnL7/nix-darwin/wiki/Terminfo-issues
-      # TERMINFO_DIRS = map (path: path + "/share/terminfo") config.environment.profiles ++ [ "/usr/share/terminfo" ];
-    };
 
     shells = [
       pkgs.bash
