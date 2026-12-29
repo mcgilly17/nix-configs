@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ options, pkgs, ... }:
 let
   inherit (pkgs.stdenv.hostPlatform) system;
 
@@ -95,5 +95,11 @@ in
     plannotator
   ];
 
-  programs.claude-code.plugins.plannotator = "${plannotatorSrc}/apps/hook";
+  # home-manager 26.05 (glados' pinned Intel stack) only takes a list; newer
+  # versions deprecate the list in favour of named plugins.
+  programs.claude-code.plugins =
+    if builtins.isAttrs options.programs.claude-code.plugins.default then
+      { plannotator = "${plannotatorSrc}/apps/hook"; }
+    else
+      [ "${plannotatorSrc}/apps/hook" ];
 }
