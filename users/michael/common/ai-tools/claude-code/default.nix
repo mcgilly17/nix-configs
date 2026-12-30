@@ -289,7 +289,6 @@ in
         ];
         ask = [
           # Potentially destructive git commands
-          "Bash(git pull:*)"
           "Bash(git stash:*)"
 
           # File deletion. cp and mv stay off this list: an ask rule
