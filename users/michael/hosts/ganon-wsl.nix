@@ -1,4 +1,4 @@
-# Ocelot - WSL Home Manager Configuration
+# Ganon - WSL Home Manager Configuration
 # Full development environment with Windows integration
 { pkgs, ... }:
 

@@ -32,6 +32,6 @@ in
 
   # Import Michael's home manager configuration for the current host.
   home-manager.users.${michael.username} = import (
-    specialArgs.myLibs.relativeToRoot "users/${michael.username}/hosts/${config.networking.hostName}.nix"
+    specialArgs.myLibs.relativeToRoot "users/${michael.username}/hosts/${config.hostSpec.hostName}.nix"
   );
 }

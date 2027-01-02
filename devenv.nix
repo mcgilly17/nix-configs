@@ -72,7 +72,7 @@
     echo ""
     echo "Hosts:"
     echo "  Darwin: bowser, glados, shodan"
-    echo "  NixOS:  ganon, zenith-{0,1,2,3}, ocelot, mantis"
+    echo "  NixOS:  ganon, ganon-wsl, zenith-{0,1,2,3}, mantis"
     echo ""
     echo "Commands:"
     echo "  fmt              Format Nix files"

@@ -34,6 +34,15 @@
   # Set hostname
   networking.hostName = "ganon";
 
+  # WSL on this PC has the same hostname, so a rebuild there that picks the
+  # config by hostname would land here and install a bootloader into WSL.
+  system.preSwitchChecks.notWSL = ''
+    if grep -qi microsoft /proc/version; then
+      echo "This is the dual-boot config. In WSL, rebuild with --flake .#ganon-wsl" >&2
+      exit 1
+    fi
+  '';
+
   # Boot configuration
   boot = {
     # GRUB bootloader with EFI for dual-boot with Windows

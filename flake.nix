@@ -269,13 +269,14 @@
           ];
         };
 
-        # WSL Hosts - Metal Gear Solid themed
-        # Ocelot - Primary Windows machine with GPU
-        ocelot = nixpkgs.lib.nixosSystem {
+        # WSL Hosts
+        # Ganon's WSL - same hostname as the dual boot above, so it needs its
+        # own attr: rebuild it with .#ganon-wsl
+        ganon-wsl = nixpkgs.lib.nixosSystem {
           system = "x86_64-linux";
           inherit specialArgs;
           modules = [
-            ./hosts/nixos/wsl/ocelot
+            ./hosts/nixos/wsl/ganon
           ];
         };
 

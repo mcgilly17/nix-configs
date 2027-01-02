@@ -46,10 +46,10 @@ The strucutre allows for many hosts (nixos, darwin and probably WS2?) and many u
 - `hosts` - Host configurations, rebuilt via `sudo darwin-rebuild switch --flake .#<host>`
   (Darwin) or `sudo nixos-rebuild switch --flake .#<host>` (NixOS). See
   [Adding a New Device](docs/Adding-a-New-Device.md).
-  - `bowser` - MacBook Pro 16" M1 Max
+  - `bowser` - Mac Studio M5 Ultra
   - `glados` - Mac Pro 2019 (Intel)
   - `shodan` - MacBook Air (Apple Silicon)
-  - `ganon`, `sephiroth`, `zenith-1/2/3`, `ocelot`, `mantis` - NixOS hosts
+  - `ganon`, `ganon-wsl`, `zenith-0/1/2/3`, `mantis` - NixOS hosts
 - `users/<user>` - Home-manager configurations, built automatically during host rebuilds.
   - `common` - shared home-manager configurations consumed the user's machine specific ones present for user across all machines. This is a hard rule!
     - `core` - Core tools and configs for terminal
