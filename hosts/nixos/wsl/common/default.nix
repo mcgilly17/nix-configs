@@ -1,5 +1,5 @@
 # WSL Common Configuration
-# Shared across all WSL hosts (Ocelot, Mantis)
+# Shared across all WSL hosts (Ganon, Mantis)
 { lib, pkgs, ... }:
 
 let

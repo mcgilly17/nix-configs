@@ -2,7 +2,6 @@
 # Configures NixOS for Windows Subsystem for Linux 2
 {
   lib,
-  pkgs,
   inputs,
   ...
 }:
@@ -41,20 +40,10 @@
   # WSL handles networking
   networking.useDHCP = lib.mkDefault false;
 
-  # Fix MTU for Tailscale compatibility
-  # WSL2 defaults to 1280 which breaks large packets over Tailscale
-  # See: https://github.com/tailscale/tailscale/issues/4833
-  systemd.services.wsl-mtu-fix = {
-    description = "Set eth0 MTU to 1500 for Tailscale compatibility";
-    after = [ "network.target" ];
-    before = [ "tailscaled.service" ];
-    wantedBy = [ "tailscaled.service" ];
-    serviceConfig = {
-      Type = "oneshot";
-      RemainAfterExit = true;
-      ExecStart = "${pkgs.iproute2}/bin/ip link set dev eth0 mtu 1500";
-    };
-  };
+  # Tailscale runs on Windows only; mirrored networking shares it with WSL
+  # (users/michael/windows/wslconfig). Running it in both breaks WSL's traffic:
+  # https://tailscale.com/docs/install/windows/wsl2
+  disabledModules = [ ./tailscale.nix ];
 
   # Optimize boot for WSL (no bootloader needed)
   boot = {

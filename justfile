@@ -1,8 +1,9 @@
 # Wake-on-LAN configuration
 wol_relay := "michael@sephiroth"
 
-# Current host — flake attr names match the machine's short hostname
-host := `hostname -s`
+# Current host — flake attr names match the machine's short hostname, except
+# WSL on ganon, which shares its hostname with the dual boot
+host := `h=$(hostname -s); if [ "$h" = ganon ] && grep -qi microsoft /proc/version; then echo ganon-wsl; else echo "$h"; fi`
 rebuild_cmd := if os() == "macos" { "darwin-rebuild" } else { "nixos-rebuild" }
 
 # default recipe to display help information
@@ -79,7 +80,7 @@ wake HOST:
   set -euo pipefail
   declare -A macs=(
     [bowser]="82:24:ce:a6:cc:90"
-    [ocelot]="b4:2e:99:34:c9:a7"
+    [ganon]="b4:2e:99:34:c9:a7"
   )
   mac="${macs[{{ HOST }}]:-}"
   if [[ -z "$mac" ]]; then

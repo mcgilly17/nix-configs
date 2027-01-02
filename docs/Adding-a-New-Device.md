@@ -12,10 +12,12 @@ Related docs:
 ## Naming
 
 Hosts are named after game villains/AIs: bowser, ganon, glados, shodan,
-sephiroth, ocelot, mantis, zenith-N. Pick a name not already in `flake.nix`
+mantis, zenith-N. `ocelot` is reserved for the M1 Max MacBook Pro. Pick a name not already in `flake.nix`
 (`darwinConfigurations` + `nixosConfigurations` + `deploy.nodes`). The hostname
 is load-bearing: `users/michael/default.nix` resolves the home-manager config
-from `users/michael/hosts/${config.networking.hostName}.nix`.
+from `users/michael/hosts/${config.hostSpec.hostName}.nix`, which defaults to the
+hostname. Two systems on one machine can share a hostname by setting
+`hostSpec.hostName` apart (see `ganon` and `ganon-wsl`).
 
 ---
 
