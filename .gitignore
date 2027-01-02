@@ -14,3 +14,7 @@ devenv.local.yaml
 
 # pre-commit
 .pre-commit-config.yaml
+
+# Written by Karabiner into its linked config folder
+users/michael/darwin/karabiner-elements/assets/
+users/michael/darwin/karabiner-elements/automatic_backups/
